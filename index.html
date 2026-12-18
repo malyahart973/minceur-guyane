@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu minceur Guyane – 28 jours</title>
+<meta name="theme-color" content="#1f7a4d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Minceur 973">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{--g:#1f7a4d;--g2:#e6f4ec;--o:#e8890c;--t:#1d2b24;--m:#5d6d65;--b:#d9e3dd;--bg:#f6faf7}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--t);line-height:1.45}
+header{background:linear-gradient(135deg,#1f7a4d,#2f9e6a);color:#fff;padding:18px 16px 12px}
+header h1{margin:0;font-size:1.35rem}
+header p{margin:4px 0 10px;opacity:.9;font-size:.9rem}
+.bar{height:10px;background:rgba(255,255,255,.3);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#ffd36b;width:0;transition:width .3s}
+.pct{font-size:.8rem;margin-top:4px}
+nav{display:flex;gap:6px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--b);position:sticky;top:0;z-index:5;overflow-x:auto}
+nav button,.wk button{border:1px solid var(--b);background:#fff;padding:8px 14px;border-radius:20px;font:inherit;cursor:pointer;white-space:nowrap;color:var(--t)}
+nav button.on,.wk button.on{background:var(--g);color:#fff;border-color:var(--g)}
+main{max-width:980px;margin:0 auto;padding:14px}
+.wk{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--b);border-radius:12px;padding:12px}
+.card.today{border-color:var(--o);box-shadow:0 0 0 2px #ffe2b3}
+.card h3{margin:0 0 8px;font-size:1rem;display:flex;justify-content:space-between;gap:8px}
+.card h3 small{color:var(--m);font-weight:400}
+.row{display:flex;gap:8px;padding:6px 0;border-top:1px dashed var(--b);align-items:flex-start}
+.row input{margin-top:4px;accent-color:var(--g);width:18px;height:18px;flex:none}
+.row label{cursor:pointer;font-size:.92rem}
+.row b{display:block;font-size:.72rem;text-transform:uppercase;color:var(--g);letter-spacing:.04em}
+.row.done label{opacity:.5;text-decoration:line-through}
+.plaisir{background:#fff6e6}
+.box{background:#fff;border:1px solid var(--b);border-radius:12px;padding:14px;margin-bottom:12px}
+.box h2{margin:0 0 8px;font-size:1.1rem;color:var(--g)}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+ul.chk{list-style:none;padding:0;margin:0}
+ul.chk li{padding:4px 0}
+ul.chk label{cursor:pointer}
+ul.chk input{accent-color:var(--g);margin-right:6px}
+input[type=number],input[type=date],select{padding:7px;border:1px solid var(--b);border-radius:8px;font:inherit;width:100%}
+.f{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:10px}
+.f span{font-size:.78rem;color:var(--m);display:block}
+.btn{background:var(--g);color:#fff;border:0;padding:9px 16px;border-radius:8px;font:inherit;cursor:pointer}
+.btn.s{background:#fff;color:var(--g);border:1px solid var(--g)}
+.res{background:var(--g2);padding:10px;border-radius:8px;margin-top:8px;font-size:.92rem}
+svg{width:100%;height:auto;background:#fff;border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{border-bottom:1px solid var(--b);padding:6px;text-align:left}
+.note{font-size:.82rem;color:var(--m)}
+li{margin:3px 0}
+.tcard{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--b);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;font-size:1rem}
+.tcard b{display:block;font-size:.72rem;text-transform:uppercase;color:var(--g);letter-spacing:.04em}
+.tcard.done{background:var(--g2)}
+.ckc{width:30px;height:30px;border-radius:50%;border:2px solid var(--b);flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.tcard.done .ckc{background:var(--g);border-color:var(--g)}
+nav button{flex:1}
+@media(max-width:700px){
+ header{padding-top:max(14px,env(safe-area-inset-top))}
+ header h1{font-size:1.1rem}
+ header p{display:none}
+ nav{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid var(--b);border-bottom:0;justify-content:space-between;padding:8px 8px max(8px,env(safe-area-inset-bottom));box-shadow:0 -2px 8px rgba(0,0,0,.08)}
+ nav button{padding:8px 10px;font-size:.78rem}
+ main{padding-bottom:90px}
+ .grid,.cols{grid-template-columns:1fr}
+ input,select,button{font-size:16px}
+}
+@media print{nav,.wk,.btn,header .bar,.pct{display:none}.grid{display:block}.card{break-inside:avoid;margin-bottom:8px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌴 Menu minceur Guyane – 28 jours</h1>
+  <p>Menu équilibré (≈ 1 600–1 800 kcal) avec produits locaux : poissons de mer, giraumon, igname, manioc, gombo, fruits du pays.</p>
+  <div class="bar"><i id="pb"></i></div><div class="pct" id="pp"></div>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+
+<script>
+const BF=[
+ "Porridge : 40 g d'avoine, lait demi-écrémé, 1/2 banane, cannelle",
+ "2 tranches de pain complet, 1 œuf, 1/2 avocat",
+ "Yaourt ou fromage blanc nature + papaye/ananas, 20 g de muesli",
+ "Omelette 2 œufs aux légumes (tomate, ciboulette) + 1 tranche de pain complet",
+ "Pancakes avoine-banane (1 banane, 2 œufs, 40 g d'avoine)"
+];
+const COL=[
+ "1 fruit local : papaye, ananas, pastèque, goyave ou orange",
+ "Yaourt nature + quelques morceaux de mangue",
+ "10 amandes ou cacahuètes non salées",
+ "Crudités (concombre, carotte) + houmous",
+ "Eau de coco nature (1 verre) + 1 fruit",
+ "1 carré de chocolat noir 70 % + 1 acérola ou 1 mandarine"
+];
+// [déjeuner, dîner, plaisir?]
+const D=[
+ ["Poulet grillé sans peau, riz complet (100 g cuit), gombos ou haricots verts","Soupe de légumes pays (giraumon, chou), omelette 2 œufs"],
+ ["Salade de thon, haricots rouges, concombre, tomate","Vivaneau au four, citron vert, giraumon vapeur, igname (100 g)"],
+ ["Blaff de poisson (vivaneau, bouillon citron-piment-ciboulette), riz (80 g cuit), brèdes","Velouté de giraumon, jambon blanc, salade"],
+ ["Lentilles, œuf dur, carottes râpées","Acoupa grillé, brocolis, patate douce (100 g)"],
+ ["Wrap complet au poulet et crudités","Crevettes sautées ail–citron vert, légumes, riz complet (60 g cuit)"],
+ ["Steak haché 5 %, haricots rouges, salade","REPAS PLAISIR (1 assiette de votre plat préféré, sans resservir)",1],
+ ["Colombo de poulet léger (peu d'huile), riz (80 g cuit), aubergine","Soupe de légumes, salade composée avec œuf"],
+ ["Riz et haricots rouges (80 g cuit), poulet grillé, salade","Poisson blanc vapeur, purée de christophine ou chou-fleur, épinards/brèdes"],
+ ["Salade de poulet, maïs, tomate, concombre, 1/4 d'avocat","Soupe de lentilles corail, 2 tranches de pain complet"],
+ ["Omelette aux champignons, salade, pain complet","Filet de dinde, poêlée gombo–aubergine, manioc bouilli (80 g)"],
+ ["Taboulé de quinoa au thon, concombre et menthe","Acoupa grillé, haricots verts, igname (100 g)"],
+ ["Pâtes complètes (70 g), sauce tomate, poulet","Gratin de christophine ou courgette, jambon"],
+ ["Burger maison : pain complet, steak 5 %, salade, tomate","REPAS PLAISIR (portion raisonnable)",1],
+ ["Tilapia ou colin au four, riz, carottes","Soupe, œufs brouillés, salade"],
+ ["Poulet au curry léger, basmati (80 g cuit), brocolis","Velouté giraumon–poireau, œuf mollet"],
+ ["Salade niçoise (peu d'huile)","Steak de thon, ratatouille antillaise (aubergine, poivron, tomate)"],
+ ["Lentilles vertes, saucisse de volaille, salade","Soupe de légumes, tartine de fromage frais et saumon fumé"],
+ ["Wrap à la dinde et aux crudités","Colin ou cabillaud, épinards/calalou, quinoa"],
+ ["Salade de pois chiches, poivrons, feta allégée","Poêlée de bœuf maigre, chou chinois et légumes"],
+ ["Tarte fine aux légumes, salade","REPAS PLAISIR",1],
+ ["Bouillon de poule aux légumes pays (igname, giraumon, chou)","Soupe, omelette, salade"],
+ ["Poulet rôti, haricots verts, riz complet","Soupe carotte–gingembre, 2 œufs durs, pain complet"],
+ ["Salade de quinoa, avocat (1/4), crevettes","Dinde, courgettes sautées, patate douce (100 g)"],
+ ["Riz–haricots rouges (reste) avec poisson grillé","Poisson blanc, chou chinois, riz (60 g cuit)"],
+ ["Steak haché 5 %, lentilles, salade","Velouté de champignons, jambon, salade"],
+ ["Salade de thon, haricots blancs, tomates","Vivaneau grillé, brocolis, banane plantain bouillie (100 g)"],
+ ["Wrap au poulet et aux crudités","REPAS PLAISIR",1],
+ ["Rôti de dinde, légumes rôtis, manioc ou quinoa (80 g cuit)","Soupe, salade composée avec œuf"]
+];
+const SHOP={
+ "Viandes, poissons, œufs":["Poulet, dinde","Vivaneau, acoupa ou autre poisson de mer","Tilapia ou colin","Crevettes","Thon (frais ou boîte au naturel)","Steak haché 5 %","Jambon blanc","Œufs (12)"],
+ "Féculents":["Avoine","Riz complet ou basmati","Quinoa","Pâtes complètes","Lentilles, pois chiches, haricots rouges/blancs","Pain complet","Igname, patate douce","Manioc, banane plantain","Pommes de terre"],
+ "Légumes du pays":["Giraumon","Gombo, aubergine","Christophine","Brèdes / calalou, chou chinois","Tomate, concombre, carotte","Haricots verts, brocolis","Poivron, oignon, ail, ciboulette","Champignons, courgettes, salade"],
+ "Fruits":["Papaye, ananas, pastèque","Banane, goyave, orange","Mangue (petite quantité)","Acérola, citron vert"],
+ "Épicerie & laitages":["Yaourt / fromage blanc nature","Huile d'olive","Amandes, cacahuètes non salées","Houmous","Chocolat noir 70 %","Muesli sans sucre ajouté","Épices : colombo, curry, piment","Eau de coco nature"]
+};
+const TIPS=[
+ ["Chaleur et hydratation","Buvez 2 à 2,5 L d'eau par jour (plus en cas d'activité). Eau citronnée, tisanes de la maison ou eau de coco nature. Évitez sodas, jus industriels, sirops et bières/rhum."],
+ ["Poissons : lesquels choisir","Privilégiez les poissons de mer (vivaneau, acoupa). Limitez les poissons carnassiers de rivière (type aïmara) à cause du mercure, surtout pour les femmes enceintes et les enfants. Demandez conseil à votre médecin ou au CDPS/centre de santé."],
+ ["Plats traditionnels : en version allégée","Blaff, colombo, bouillon, riz–haricots rouges : très bien en cuisson vapeur ou bouillon, peu d'huile, peau du poulet retirée. Le bouillon d'awara, le féroce, le pâté bouillon, les accras, beignets et bananes frites sont à garder pour le « repas plaisir »."],
+ ["Féculents locaux","Manioc, igname, patate douce, banane plantain bouillis sont de bons féculents : comptez 80 à 100 g cuits. Couac et cassave : 1 à 2 cuillères à soupe ou 1/4 de galette maximum."],
+ ["Sel et conserves","Dessalez la morue et le boucané. Limitez bouillons cubes, charcuteries et poissons salés. Relevez avec citron vert, piment, ail, ciboulette, thym, cive."],
+ ["Fruits","Les fruits du pays sont excellents (papaye, goyave, acérola riche en vitamine C), mais limitez à 2 à 3 portions par jour. Mangue, banane très mûre et fruits secs sucrent beaucoup : petites portions."],
+ ["Marchés et saisons","Les marchés (Cayenne, Cacao, Saint-Laurent, Kourou…) proposent des légumes et poissons frais et peu chers. Remplacez un ingrédient absent par un équivalent (giraumon ↔ potiron, igname ↔ patate douce)."],
+ ["Bouger","30 minutes de marche par jour, de préférence tôt le matin ou en fin de journée à cause de la chaleur. Natation, vélo, aquagym aident aussi."],
+ ["Sécurité","Ce menu est une base générale. En cas de diabète, d'hypertension, de grossesse, d'allaitement, de maladie ou de traitement, validez-le avec un médecin ou un diététicien."]
+];
+const KEY="menuGuyane_v1";
+let S=JSON.parse(localStorage.getItem(KEY)||"null")||{done:{},weights:[],start:"",profile:{},shop:{}};
+let tab="today",week=1;
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const $=s=>document.querySelector(s);
+const SLOTS=["Petit-déjeuner","Déjeuner","Collation","Dîner"];
+
+function dayText(n,slot){
+  const d=D[n-1];
+  const t=[BF[(n-1)%5],d[0],COL[(n-1)%6],d[1]][slot];
+  return S.eco?eco(t):t;
+}
+function dateOf(n){
+  if(!S.start)return "";
+  const t=new Date(S.start+"T12:00:00");t.setDate(t.getDate()+n-1);
+  return t.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"});
+}
+function todayN(){
+  if(!S.start)return 0;
+  const a=new Date(S.start+"T12:00:00"),b=new Date();b.setHours(12,0,0,0);
+  const n=Math.round((b-a)/864e5)+1;return n>=1&&n<=28?n:0;
+}
+function progress(){
+  const c=Object.values(S.done).filter(Boolean).length;
+  const p=Math.round(c/112*100);
+  $("#pb").style.width=p+"%";$("#pp").textContent=c+" repas validés sur 112 ("+p+" %)";
+}
+function nav(){
+  const T=[["today","☀️ Aujourd'hui"],["menu","📅 Semaine"],["shop","🛒 Courses"],["track","⚖️ Suivi"]];
+  $("#nav").innerHTML=T.map(t=>`<button class="${tab==t[0]?"on":""}" onclick="tab='${t[0]}';render()">${t[1]}</button>`).join("");
+}
+function vToday(){
+  const n=S.cur||todayN()||1;
+  const done=[0,1,2,3].filter(k=>S.done[n+"-"+k]).length;
+  let h=`<div class="box" style="display:flex;align-items:center;justify-content:space-between"><button class="btn s" aria-label="Jour précédent" onclick="S.cur=Math.max(1,${n}-1);save();render()">‹</button><div style="text-align:center"><div style="font-size:1.25rem;font-weight:600">Jour ${n} sur 28</div><div class="note">${dateOf(n)||"Semaine "+Math.ceil(n/7)}</div></div><button class="btn s" aria-label="Jour suivant" onclick="S.cur=Math.min(28,${n}+1);save();render()">›</button></div>`;
+  h+=`<div class="bar" style="background:#dfe9e3;margin-bottom:12px"><i style="background:#1f7a4d;width:${done*25}%"></i></div>`;
+  SLOTS.forEach((s,k)=>{const id=n+"-"+k,ck=S.done[id];h+=`<div class="tcard ${ck?"done":""}" onclick="tg('${id}',${!ck})"><span class="ckc">${ck?"✓":""}</span><div><b>${s}</b>${dayText(n,k)}</div></div>`});
+  if(D[n-1][2])h+=`<p class="note">Aujourd'hui, le dîner est un repas plaisir : une assiette de votre plat préféré, sans resservir.</p>`;
+  return h+`<p class="note">Environ 1 700 kcal par jour. Buvez 2 L d'eau. Touchez un repas pour le cocher.</p><p class="note">Enfant : mêmes plats, avec des portions adaptées à son âge et sans régime. Ajoutez-lui lait, fruits et féculents à volonté.</p>`;
+}
+function vMenu(){
+  const t=todayN();
+  let h=ecoBox()+`<div class="box"><b>Date de début :</b> <input type="date" id="st" value="${S.start}" style="max-width:190px;display:inline-block" onchange="S.start=this.value;save();render()"> <span class="note">Optionnel : affiche les dates et surligne aujourd'hui.</span></div>`;
+  h+=`<div class="wk">`+[1,2,3,4].map(w=>`<button class="${w==week?"on":""}" onclick="week=${w};render()">Semaine ${w}</button>`).join("")+`</div><div class="grid">`;
+  for(let i=0;i<7;i++){
+    const n=(week-1)*7+i+1,pl=D[n-1][2];
+    h+=`<div class="card ${n==t?"today":""} ${pl?"plaisir":""}"><h3>Jour ${n}<small>${dateOf(n)}${pl?" · plaisir":""}</small></h3>`;
+    SLOTS.forEach((s,k)=>{
+      const id=n+"-"+k,ck=S.done[id];
+      h+=`<div class="row ${ck?"done":""}"><input type="checkbox" id="c${id}" ${ck?"checked":""} onchange="tg('${id}',this.checked)"><label for="c${id}"><b>${s}</b>${dayText(n,k)}</label></div>`;
+    });
+    h+=`</div>`;
+  }
+  return h+`</div><p class="note">Boisson : eau à volonté, café/thé sans sucre. Huile : 1 cuillère à soupe par jour au total. Un repas plaisir n'est pas une faute : reprenez simplement au repas suivant.</p>`;
+}
+function tg(id,v){S.done[id]=v;save();progress();render(true)}
+S.sel=S.sel||{};S.price=S.price||{};if(S.budget==null)S.budget="";
+let shopWeek=1;
+if(S.eco===undefined)S.eco=true;
+if(S.adults==null){S.adults=2;S.kids=1}
+const hh=()=>(+S.adults||1)+0.5*(+S.kids||0);
+if(S.budget==="")S.budget=150;
+// Mode économique : remplace les produits chers par des équivalents moins coûteux
+function eco(t){
+  if(!S.keepSC)t=t.replace(/Crevettes sautées ail–citron vert/g,"Poulet sauté ail–citron vert").replace(/, crevettes/g,", 2 œufs durs").replace(/Steak haché 5 %/g,"Cuisse de poulet").replace(/steak 5 %/g,"cuisse de poulet");
+  return t.replace(/Porridge : 40 g d'avoine, lait demi-écrémé,/g,"Porridge à l'eau : 40 g d'avoine,").replace(/à la dinde/g,"au poulet").replace(/dinde/g,"poulet").replace(/Dinde/g,"Poulet")
+   .replace(/Poêlée de bœuf maigre/g,"Poêlée de poulet")
+   .replace(/saumon fumé/g,"thon en boîte")
+   .replace(/Steak de thon/g,"Thon en boîte")
+   .replace(/Vivaneau|Acoupa/g,"Poisson surgelé").replace(/vivaneau|acoupa/g,"poisson surgelé");
+}
+function ecoF(){return 1}
+function ecoBox(){return `<div class="box"><label><input type="checkbox" ${S.eco?"checked":""} onchange="S.eco=this.checked;save();render()"> <b>💶 Mode économique</b> (≈ 150 €/semaine pour 2 adultes et 1 enfant) : poulet à la place de la dinde, du bœuf et des crevettes, poisson surgelé, thon en boîte, fruits de saison.</label><br><label><input type="checkbox" ${S.keepSC?"checked":""} onchange="S.keepSC=this.checked;save();render()"> <b>🥩🦐 Garder le steak haché et les crevettes</b> (environ +15 € par semaine)</label></div>`}
+// [nom, regex, prix estimé € par lot, repas couverts par lot, quantité du lot]
+const CAT=[
+ ["Poulet",/poulet/i,7.5,4,"1 kg"],
+ ["Dinde",/dinde/i,8,4,"filets 600 g"],
+ ["Poisson de mer (vivaneau, acoupa, colin, tilapia)",/vivaneau|acoupa|colin|tilapia|cabillaud|poisson|blaff/i,12,3,"filets 600 g"],
+ ["Saumon (frais ou fumé)",/saumon/i,6,3,"250 g"],
+ ["Thon (boîte au naturel ou steak)",/thon/i,3.5,3,"1 lot"],
+ ["Crevettes",/crevettes/i,9,3,"500 g"],
+ ["Steak haché 5 %",/steak haché|burger/i,5.5,4,"4 steaks"],
+ ["Bœuf maigre",/bœuf/i,8,3,"400 g"],
+ ["Jambon blanc",/jambon/i,3,4,"4 tranches"],
+ ["Saucisse de volaille",/saucisse/i,4,3,"1 barquette"],
+ ["Œufs",/œuf|omelette|pancakes/i,3.5,5,"boîte de 12"],
+ ["Riz complet / basmati",/\briz\b/i,2.5,8,"1 kg"],
+ ["Quinoa",/quinoa|taboulé/i,3.5,6,"500 g"],
+ ["Pâtes complètes",/pâtes/i,1.8,8,"500 g"],
+ ["Lentilles, pois chiches, haricots rouges/blancs",/lentille|haricots rouges|haricots blancs|pois chiches|riz–haricots/i,2,5,"500 g ou boîtes"],
+ ["Pain complet",/pain complet|tartine|burger/i,2.5,6,"1 pain"],
+ ["Wraps complets",/wrap/i,2.5,4,"paquet de 6"],
+ ["Avoine",/avoine|porridge|pancakes/i,2.5,8,"500 g"],
+ ["Lait demi-écrémé",/porridge/i,1.2,6,"1 L"],
+ ["Tubercules (igname, patate douce, manioc, plantain, pommes de terre)",/igname|patate douce|manioc|plantain|pommes de terre/i,4,4,"1 kg"],
+ ["Légumes cuits (giraumon, gombo, aubergine, christophine, chou, brèdes, brocolis, courgettes…)",/giraumon|gombo|aubergine|christophine|brèdes|calalou|chou|épinards|poireau|ratatouille|courgette|champignon|brocolis|haricots verts|carotte|légumes|potiron/i,1.6,1,"1 panier"],
+ ["Salade, tomates, concombre, crudités",/salade|crudités|concombre|tomate/i,1.2,1,"1 lot"],
+ ["Avocat",/avocat/i,1.5,2,"2 pièces"],
+ ["Fruits du pays (papaye, ananas, pastèque, goyave, banane, orange…)",/papaye|ananas|pastèque|goyave|banane|mangue|orange|fruit|acérola|mandarine/i,1.2,1,"1 lot"],
+ ["Yaourt / fromage blanc / fromage frais / feta",/yaourt|fromage|feta/i,2.5,4,"1 lot"],
+ ["Amandes / cacahuètes non salées",/amandes|cacahuètes/i,3.5,6,"150 g"],
+ ["Houmous",/houmous/i,2.5,3,"1 pot"],
+ ["Muesli sans sucre",/muesli/i,3,10,"500 g"],
+ ["Chocolat noir 70 %",/chocolat/i,2,7,"1 tablette"],
+ ["Eau de coco nature",/eau de coco/i,2,3,"1 L"],
+ ["Pâte à tarte",/tarte/i,1.8,1,"1 pâte"],
+ ["Aromates (ail, oignon, citron vert, ciboulette, piment)",/./,4,999,"1 lot"],
+ ["Huile d'olive, épices (colombo, curry) : si besoin",/./,5,999,"à vérifier chez vous"]
+];
+// Prix réels relevés sur CourseU (Hyper U Cayenne, déc. 2026) : [préfixe du nom, prix du lot, repas couverts par lot, quantité]
+[["Poulet",2.99,4,"cuisses 1 kg"],["Poisson",9.95,5,"filet de colin surgelé 1 kg"],["Thon",1.47,2,"boîte 130 g"],["Steak",9.30,4,"4 steaks"],["Jambon",2.99,4,"4 tranches"],["Œufs",5.20,5,"boîte de 12"],["Riz",1.99,8,"500 g"],["Lentilles",2.4,4,"500 g ou boîte"],["Pain",3.25,6,"pain de mie complet"],["Wraps",3.89,4,"paquet de 6"],["Avoine",2.60,8,"500 g"],["Lait",8.90,6,"pack de 6 L"],["Tubercules",3.0,4,"patate douce locale"],["Légumes",2.4,5,"giraumon, carottes…"],["Salade",1.0,1,"tomates, concombre"],["Fruits",0.9,1,"papaye, bananes"],["Yaourt",2.79,4,"4 pots"],["Aromates",3,999,"oignon, ail"]].forEach(r=>{const c=CAT.find(x=>x[0].startsWith(r[0]));if(c){c[2]=r[1];c[3]=r[2];c[4]=r[3]}});
+const lc=CAT.find(x=>x[0].startsWith("Lait"));if(lc)lc[1]=/lait demi/i;
+const sc=CAT.find(x=>x[0].startsWith("Steak"));if(sc)sc[1]=/steak haché|steak 5/i;
+function weekMeals(w){const a=[];for(let i=0;i<7;i++){const n=(w-1)*7+i+1,d=D[n-1];for(let k=0;k<4;k++){if(k==3&&d[2])continue;a.push(dayText(n,k))}}return a}
+function needs(w){
+  const M=weekMeals(w);
+  return CAT.map(c=>{const cnt=M.filter(m=>c[1].test(m)).length;if(!cnt)return null;const packs=Math.ceil(cnt*hh()/c[3]);return {name:c[0],cnt,packs,label:c[4],price:c[2]*packs*(S.eco?ecoF(c[0]):1)}}).filter(Boolean);
+}
+const skey=x=>shopWeek+"|"+x.name;
+const isOn=x=>S.sel[skey(x)]!==undefined?S.sel[skey(x)]:!/^(Huile|Eau de coco|Chocolat|Muesli|Houmous|Amandes|Avocat)/.test(x.name);
+const getP=x=>S.price[skey(x)]!==undefined?S.price[skey(x)]:+x.price.toFixed(2);
+function selI(i,v){S.sel[skey(needs(shopWeek)[i])]=v;save();render(true)}
+function priI(i,v){S.price[skey(needs(shopWeek)[i])]=parseFloat(v)||0;save();render(true)}
+function copyL(){
+  const t=needs(shopWeek).filter(isOn).map(x=>"- "+x.name+" : "+(x.packs>1?x.packs+" × ":"")+x.label).join("\n");
+  navigator.clipboard.writeText("Courses semaine "+shopWeek+"\n"+t).then(()=>{alert("Liste copiée. CourseU va s'ouvrir : cherchez chaque produit et ajoutez-le au panier.");window.open("https://www.coursesu.com","_blank")});
+}
+const SQ=[["Poulet","cuisses poulet"],["Dinde","filet dinde"],["Poisson","colin surgelé"],["Saumon","saumon"],["Thon","thon au naturel prix mini"],["Crevettes","crevettes surgelées"],["Steak","steak haché 5%"],["Bœuf","bœuf maigre"],["Jambon","jambon blanc 4 tranches"],["Saucisse","saucisse volaille"],["Œufs","oeufs x12"],["Riz","riz complet"],["Quinoa","quinoa"],["Pâtes","pâtes complètes"],["Lentilles","lentilles vertes"],["Pain","pain de mie complet"],["Wraps","wraps blé complet"],["Avoine","flocons d'avoine"],["Lait","lait demi-écrémé 1L"],["Tubercules","patate douce"],["Légumes","giraumon"],["Salade","tomate"],["Avocat","avocat"],["Fruits","papaye"],["Yaourt","yaourt nature"],["Amandes","cacahuètes non salées"],["Houmous","houmous"],["Muesli","muesli"],["Chocolat","chocolat noir 70%"],["Eau de coco","eau de coco"],["Pâte à","pâte à tarte"],["Aromates","ail"],["Huile","huile d'olive"]];
+function searchUrl(name){const f=SQ.find(s=>name.startsWith(s[0]));return "https://www.coursesu.com/recherche?q="+encodeURIComponent(f?f[1]:name)}
+function vShop(){
+  const L=needs(shopWeek),tot=L.reduce((s,x)=>s+(isOn(x)?getP(x):0),0),b=parseFloat(S.budget)||0;
+  let h=ecoBox()+`<div class="wk">`+[1,2,3,4].map(w=>`<button class="${w==shopWeek?"on":""}" onclick="shopWeek=${w};render()">Semaine ${w}</button>`).join("")+`</div>`;
+  h+=`<div class="box"><div class="f"><div><span>Adultes</span><input type="number" min="1" max="6" value="${S.adults}" onchange="S.adults=+this.value||1;save();render()"></div><div><span>Enfants</span><input type="number" min="0" max="6" value="${S.kids}" onchange="S.kids=+this.value||0;save();render()"></div><div><span>Budget de la semaine (€)</span><input type="number" step="1" min="0" value="${S.budget}" onchange="S.budget=this.value;save();render()"></div></div>`;
+  h+=`<div class="res"><b>Total estimé : ${tot.toFixed(2)} €</b>`+(b?(tot>b?` · <span style="color:#b3261e">⚠️ dépasse le budget de ${(tot-b).toFixed(2)} €</span> : décochez ou choisissez des produits moins chers.`:` · ✅ il reste ${(b-tot).toFixed(2)} € sur ${b} €`):` · saisissez votre budget pour le comparer`)+`</div>`;
+  h+=`<p class="note">Ingrédients déduits des repas de la semaine ${shopWeek} (repas plaisir exclus). Les prix sont des estimations : corrigez-les avec ceux de CourseU. Décochez ce que vous avez déjà chez vous.</p><ul class="chk">`;
+  L.forEach((x,i)=>{
+    h+=`<li style="display:flex;gap:8px;align-items:center;border-top:1px dashed var(--b);padding:6px 0"><label style="flex:1"><input type="checkbox" ${isOn(x)?"checked":""} onchange="selI(${i},this.checked)">${x.name}<br><span class="note">${x.packs>1?x.packs+" × ":""}${x.label} · pour ${x.cnt} repas</span></label><a href="${searchUrl(x.name)}" target="_blank" rel="noopener" style="text-decoration:none;font-size:.82rem;color:var(--g);border:1px solid var(--g);border-radius:14px;padding:4px 10px;white-space:nowrap">Chercher ›</a><input type="number" step="0.1" min="0" style="width:70px" value="${getP(x)}" onchange="priI(${i},this.value)"> €</li>`;
+  });
+  h+=`</ul><p><button class="btn" style="width:100%;padding:14px" onclick="copyL()">🛒 Copier ma liste et ouvrir CourseU</button></p></div>`;
+  return h;
+}
+function vShopOld(){
+  let h=`<p class="note">Liste pour une semaine, à adapter selon votre foyer. Les cases cochées sont mémorisées.</p><div class="cols">`;
+  for(const [c,items] of Object.entries(SHOP)){
+    h+=`<div class="box"><h2>${c}</h2><ul class="chk">`+items.map(it=>{
+      const k=c+"|"+it;
+      return `<li><label><input type="checkbox" ${S.shop[k]?"checked":""} onchange="S.shop[this.dataset.k]=this.checked;save()" data-k="${k.replace(/"/g,"&quot;")}">${it}</label></li>`;
+    }).join("")+`</ul></div>`;
+  }
+  return h+`</div><button class="btn s" onclick="S.shop={};save();render()">Tout décocher</button>`;
+}
+function vTrack(){
+  const p=S.profile,W=S.weights;
+  let h=`<div class="box"><h2>Estimer mes besoins</h2><div class="f">
+   <div><span>Sexe</span><select id="sx"><option value="F" ${p.sx=="F"?"selected":""}>Femme</option><option value="H" ${p.sx=="H"?"selected":""}>Homme</option></select></div>
+   <div><span>Âge</span><input type="number" id="ag" value="${p.ag||""}"></div>
+   <div><span>Taille (cm)</span><input type="number" id="ht" value="${p.ht||""}"></div>
+   <div><span>Poids (kg)</span><input type="number" step="0.1" id="wt" value="${p.wt||""}"></div>
+   <div><span>Activité</span><select id="ac"><option value="1.2" ${p.ac=="1.2"?"selected":""}>Sédentaire</option><option value="1.375" ${p.ac=="1.375"?"selected":""}>Légère</option><option value="1.55" ${p.ac=="1.55"?"selected":""}>Modérée</option></select></div>
+  </div><button class="btn" onclick="calc()">Calculer</button><div id="rs">${p.res||""}</div></div>`;
+  h+=`<div class="box"><h2>Courbe de poids</h2><div class="f"><div><span>Date</span><input type="date" id="wd" value="${new Date().toISOString().slice(0,10)}"></div><div><span>Poids (kg)</span><input type="number" step="0.1" id="wv"></div></div><button class="btn" onclick="addW()">Ajouter</button>`;
+  if(W.length){
+    h+=chart(W)+`<table><tr><th>Date</th><th>Poids</th><th>Écart</th><th></th></tr>`+W.map((x,i)=>`<tr><td>${new Date(x.d+"T12:00:00").toLocaleDateString("fr-FR")}</td><td>${x.w} kg</td><td>${(x.w-W[0].w>0?"+":"")+(x.w-W[0].w).toFixed(1)}</td><td><button class="btn s" onclick="delW(${i})">✕</button></td></tr>`).join("")+`</table>`;
+  }else h+=`<p class="note">Pesez-vous 1 fois par semaine, le même jour, le matin à jeun.</p>`;
+  return h+`</div><h2 style="color:var(--g)">🌿 Conseils Guyane</h2>`+vTips();
+}
+function calc(){
+  const sx=$("#sx").value,ag=+$("#ag").value,ht=+$("#ht").value,wt=+$("#wt").value,ac=+$("#ac").value;
+  if(!ag||!ht||!wt){return}
+  const bmr=10*wt+6.25*ht-5*ag+(sx=="H"?5:-161);
+  const tdee=bmr*ac;
+  const t=Math.max(sx=="H"?1500:1200,Math.round((tdee-500)/50)*50);
+  const imc=(wt/((ht/100)**2)).toFixed(1);
+  const adv=t>1800?"Ce menu (≈ 1 700 kcal) est un peu juste : ajoutez 1 féculent (80 g cuits) et 1 collation par jour."
+    :t<1600?"Ce menu est un peu élevé pour vous : réduisez les féculents d'environ 20 g par repas et gardez 1 collation."
+    :"Ce menu correspond bien à vos besoins.";
+  const res=`<div class="res">Dépense estimée : <b>${Math.round(tdee)} kcal/j</b> · Objectif perte de poids : <b>≈ ${t} kcal/j</b> · IMC : ${imc}<br>${adv}<br><span class="note">Estimation indicative, ne remplace pas un avis médical.</span></div>`;
+  S.profile={sx,ag,ht,wt,ac:String(ac),res};save();$("#rs").innerHTML=res;
+}
+function addW(){
+  const d=$("#wd").value,w=parseFloat($("#wv").value);
+  if(!d||!w)return;
+  S.weights.push({d,w});S.weights.sort((a,b)=>a.d.localeCompare(b.d));save();render();
+}
+function delW(i){S.weights.splice(i,1);save();render()}
+function chart(W){
+  const w=600,h=220,pd=34,ws=W.map(x=>x.w),mn=Math.min(...ws)-1,mx=Math.max(...ws)+1;
+  const X=i=>pd+(W.length<2?(w-2*pd)/2:i*(w-2*pd)/(W.length-1)),Y=v=>h-pd-(v-mn)/(mx-mn)*(h-2*pd);
+  return `<svg viewBox="0 0 ${w} ${h}"><line x1="${pd}" y1="${h-pd}" x2="${w-pd}" y2="${h-pd}" stroke="#ccc"/><line x1="${pd}" y1="${pd}" x2="${pd}" y2="${h-pd}" stroke="#ccc"/>
+  <text x="4" y="${pd+4}" font-size="11" fill="#666">${mx.toFixed(0)}</text><text x="4" y="${h-pd}" font-size="11" fill="#666">${mn.toFixed(0)}</text>
+  <polyline fill="none" stroke="#1f7a4d" stroke-width="3" points="${W.map((x,i)=>X(i)+","+Y(x.w)).join(" ")}"/>
+  ${W.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.w)}" r="4" fill="#e8890c"/><text x="${X(i)}" y="${Y(x.w)-8}" font-size="11" text-anchor="middle" fill="#333">${x.w}</text>`).join("")}</svg>`;
+}
+function vTips(){
+  return `<div class="cols">`+TIPS.map(t=>`<div class="box"><h2>${t[0]}</h2><div>${t[1]}</div></div>`).join("")+`</div>`;
+}
+function render(keep){
+  const y=window.scrollY;
+  nav();
+  $("#app").innerHTML={today:vToday,menu:vMenu,shop:vShop,track:vTrack,tips:vTips}[tab]();
+  progress();
+  if(keep)window.scrollTo(0,y);
+}
+render();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "Menu minceur Guyane",
+  "short_name": "Minceur 973",
+  "description": "Menu de perte de poids sur 28 jours adapté à la Guyane, avec liste de courses et budget.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6faf7",
+  "theme_color": "#1f7a4d",
+  "lang": "fr",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
