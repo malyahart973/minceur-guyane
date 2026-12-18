@@ -155,9 +155,10 @@ const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
 const $=s=>document.querySelector(s);
 const SLOTS=["Petit-déjeuner","Déjeuner","Collation","Dîner"];
 
-function dayText(n,slot){
+function dayText(n,slot,raw){
   const d=D[n-1];
   const t=[BF[(n-1)%5],d[0],COL[(n-1)%6],d[1]][slot];
+  if(!raw&&S.plan&&S.plan[n+"-"+slot])return S.plan[n+"-"+slot];
   return S.eco?eco(t):t;
 }
 function dateOf(n){
@@ -176,7 +177,7 @@ function progress(){
   $("#pb").style.width=p+"%";$("#pp").textContent=c+" repas validés sur 112 ("+p+" %)";
 }
 function nav(){
-  const T=[["today","☀️ Aujourd'hui"],["menu","📅 Semaine"],["shop","🛒 Courses"],["track","⚖️ Suivi"]];
+  const T=[["today","☀️ Aujourd'hui"],["plan","📅 Planning"],["shop","🛒 Courses"],["track","⚖️ Suivi"]];
   $("#nav").innerHTML=T.map(t=>`<button class="${tab==t[0]?"on":""}" onclick="tab='${t[0]}';render()">${t[1]}</button>`).join("");
 }
 function vToday(){
@@ -208,6 +209,7 @@ S.sel=S.sel||{};S.price=S.price||{};if(S.budget==null)S.budget="";
 let shopWeek=1;
 if(S.eco===undefined)S.eco=true;
 if(S.adults==null){S.adults=2;S.kids=1}
+S.plan=S.plan||{};
 const hh=()=>(+S.adults||1)+0.5*(+S.kids||0);
 if(S.budget==="")S.budget=150;
 // Mode économique : remplace les produits chers par des équivalents moins coûteux
@@ -276,6 +278,30 @@ function copyL(){
   navigator.clipboard.writeText("Courses semaine "+shopWeek+"\n"+t).then(()=>{alert("Liste copiée. CourseU va s'ouvrir : cherchez chaque produit et ajoutez-le au panier.");window.open("https://www.coursesu.com","_blank")});
 }
 const SQ=[["Poulet","cuisses poulet"],["Dinde","filet dinde"],["Poisson","colin surgelé"],["Saumon","saumon"],["Thon","thon au naturel prix mini"],["Crevettes","crevettes surgelées"],["Steak","steak haché 5%"],["Bœuf","bœuf maigre"],["Jambon","jambon blanc 4 tranches"],["Saucisse","saucisse volaille"],["Œufs","oeufs x12"],["Riz","riz complet"],["Quinoa","quinoa"],["Pâtes","pâtes complètes"],["Lentilles","lentilles vertes"],["Pain","pain de mie complet"],["Wraps","wraps blé complet"],["Avoine","flocons d'avoine"],["Lait","lait demi-écrémé 1L"],["Tubercules","patate douce"],["Légumes","giraumon"],["Salade","tomate"],["Avocat","avocat"],["Fruits","papaye"],["Yaourt","yaourt nature"],["Amandes","cacahuètes non salées"],["Houmous","houmous"],["Muesli","muesli"],["Chocolat","chocolat noir 70%"],["Eau de coco","eau de coco"],["Pâte à","pâte à tarte"],["Aromates","ail"],["Huile","huile d'olive"]];
+const FETE=["Gravlax de saumon (entrée)","Gratin de pommes de terre","Poivrons farcis","Gigot d'agneau en croûte de pâte brisée","Pâté créole (poulet et morue)","Panna cotta maracudja","Tiramisu spéculoos","Crème brûlée","Religieuses"];
+const MEALS=[...new Set(D.flatMap(d=>d[2]?[d[0]]:[d[0],d[1]]))];
+[["Gigot d'agneau désossé",/gigot/i,28,4,"800 g"],["Morue salée (à dessaler)",/pâté créole/i,8,2,"250 g"],["Pâtes brisée et feuilletée",/gigot|pâté créole|tarte/i,3.5,2,"2 pâtes"],["Pommes de terre (gratin)",/gratin de pommes/i,2.5,2,"1 kg"],["Poivrons",/poivrons farcis/i,4,1,"2 gros"],["Desserts : crème, lait, mascarpone, œufs, sucre",/panna cotta|tiramisu|brûlée|religieuse/i,14,2,"ingrédients"],["Spéculoos et pâte de spéculoos",/tiramisu/i,5,1,"1 paquet et 1 pot"],["Fruits de la passion",/panna cotta/i,4,1,"4 fruits"]].forEach(c=>CAT.push(c));
+SQ.unshift(["Gigot","gigot agneau désossé"],["Morue","morue salée"],["Pâtes brisée","pâte brisée"],["Pommes de terre","pommes de terre"],["Poivrons","poivron"],["Desserts","crème liquide entière"],["Spéculoos","spéculoos"],["Fruits de la passion","fruit de la passion"]);
+function setPlan(n,slot,v){
+  const k=n+"-"+slot;
+  if(v==="")delete S.plan[k];else S.plan[k]=v[0]=="f"?FETE[+v.slice(1)]:MEALS[+v.slice(1)];
+  save();render(true);
+}
+function vPlan(){
+  let h=`<p class="note">Choisissez vos repas de la semaine. L'application en déduit la liste de courses.</p><div class="wk">`+[1,2,3,4].map(w=>`<button class="${w==week?"on":""}" onclick="week=${w};render()">Semaine ${w}</button>`).join("")+`</div>`;
+  for(let i=0;i<7;i++){
+    const n=(week-1)*7+i+1;
+    h+=`<div class="box"><b>Jour ${n}</b> <span class="note">${dateOf(n)}</span>`;
+    [[1,"Déjeuner"],[3,"Dîner"]].forEach(([slot,label])=>{
+      const cur=S.plan[n+"-"+slot]||"";
+      const fi=FETE.indexOf(cur),mi=MEALS.indexOf(cur);
+      const sel=fi>=0?"f"+fi:mi>=0?"m"+mi:"";
+      h+=`<div class="note" style="margin-top:8px">${label}</div><select onchange="setPlan(${n},${slot},this.value)"><option value="" ${sel===""?"selected":""}>Prévu : ${dayText(n,slot,true)}</option><optgroup label="Plats de fête">`+FETE.map((f,j)=>`<option value="f${j}" ${sel=="f"+j?"selected":""}>${f}</option>`).join("")+`</optgroup><optgroup label="Autres repas du menu">`+MEALS.map((m,j)=>`<option value="m${j}" ${sel=="m"+j?"selected":""}>${m}</option>`).join("")+`</optgroup></select>`;
+    });
+    h+=`</div>`;
+  }
+  return h+`<button class="btn" style="width:100%;padding:14px" onclick="shopWeek=week;tab='shop';render()">🛒 Voir ma liste de courses de la semaine ${week}</button>`;
+}
 function searchUrl(name){const f=SQ.find(s=>name.startsWith(s[0]));return "https://www.coursesu.com/recherche?q="+encodeURIComponent(f?f[1]:name)}
 function vShop(){
   const L=needs(shopWeek),tot=L.reduce((s,x)=>s+(isOn(x)?getP(x):0),0),b=parseFloat(S.budget)||0;
@@ -347,7 +373,7 @@ function vTips(){
 function render(keep){
   const y=window.scrollY;
   nav();
-  $("#app").innerHTML={today:vToday,menu:vMenu,shop:vShop,track:vTrack,tips:vTips}[tab]();
+  $("#app").innerHTML={today:vToday,plan:vPlan,menu:vMenu,shop:vShop,track:vTrack,tips:vTips}[tab]();
   progress();
   if(keep)window.scrollTo(0,y);
 }
